@@ -33,13 +33,6 @@ import java.util.Locale;
 /**
  * Core business service for verification and approval decisions.
  *
- * <p>This class acts as the workflow coordinator: it validates the application's current state,
- * updates document and application records, writes an immutable audit entry, and publishes the
- * corresponding citizen notification. Transaction boundaries keep those related changes atomic.</p>
- *
- * <p>OOP concepts: repository and notification collaborators are composed through constructor
- * injection; callers use high-level operations such as {@code approve} without knowing the
- * persistence steps, demonstrating abstraction and encapsulation.</p>
  */
 @Service
 public class VerificationReviewService {
@@ -94,6 +87,8 @@ public class VerificationReviewService {
         if ("SUBMITTED".equals(status) || "RESUBMITTED".equals(status)) {
             application.setCurrentStatus("UNDER_REVIEW");
             application = applicationRepository.save(application);
+
+
             notificationPublisher.sendToCitizen(
                     application.getCitizenId(),
                     null,
@@ -155,6 +150,7 @@ public class VerificationReviewService {
         saveReview(application, staffId, "APPROVED", null);
         String fee = String.format(Locale.US, "%,.2f",
                 feeSettingsService.getFee(application.getServiceType()));
+
         notificationPublisher.sendToCitizen(
                 application.getCitizenId(),
                 staffId,
@@ -182,6 +178,8 @@ public class VerificationReviewService {
         application.setCurrentStatus("REJECTED");
         applicationRepository.save(application);
         saveReview(application, staffId, "REJECTED", null);
+
+
         notificationPublisher.sendToCitizen(
                 application.getCitizenId(),
                 staffId,

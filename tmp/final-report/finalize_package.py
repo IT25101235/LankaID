@@ -2,7 +2,7 @@ from pathlib import Path
 from lxml import etree
 from docx import Document
 import zipfile,hashlib,json
-p=Path('output/final-report/2026-Y2-S1-MTR-02_nusla_final.docx');refreshed=Path('tmp/final-report/word-refreshed.docx')
+p=Path('output/final-report/2026-Y2-S1-MTR-02_Final_Report.docx');refreshed=Path('tmp/final-report/word-refreshed.docx')
 with zipfile.ZipFile(p) as base,zipfile.ZipFile(refreshed) as word:
  parts={n:base.read(n) for n in base.namelist()}
  def rels(z):return {e.get('Id'):(e.get('Type'),e.get('Target'),e.get('TargetMode')) for e in etree.fromstring(z.read('word/_rels/document.xml.rels'))}

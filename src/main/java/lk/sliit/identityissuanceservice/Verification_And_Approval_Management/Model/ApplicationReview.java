@@ -14,8 +14,6 @@ import java.time.LocalDateTime;
  * Persistent audit entry for one officer decision.
  * Multiple rows may belong to the same application, so corrections and later re-reviews remain
  * historically traceable instead of overwriting the previous decision.
- *
- * <p>OOP encapsulation: fields remain private and are accessed through getters and setters.</p>
  */
 @Entity
 @Table(name = "ApplicationReview", schema = "dbo")

@@ -1,0 +1,58 @@
+ <!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex"/>
+  <title>Something went wrong | LankaID</title>
+  <link rel="icon" type="image/x-icon" href="/images/favicon.ico"/>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="/css/government-theme.css" th:href="@{/css/government-theme.css}" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--gov-cream, #fbf8f1); color: var(--gov-text, #1f2937); font-family: "Public Sans", Arial, sans-serif; }
+    header { background: var(--gov-maroon, #681042); color: white; padding: 22px 24px; }
+    body > header > .brand { display: flex; align-items: center; gap: 16px; max-width: 960px; margin: auto; font-size: 22px; font-weight: 800; }
+    .brand span { color: #f3d987; }
+    .brand small { display: block; margin-top: 6px; font-size: 12px; font-weight: 400; line-height: 1.5; color: #f5e9d6; }
+    body > main { max-width: 620px; margin: 64px auto; padding: 0 20px; }
+    .card { position: relative; overflow: hidden; padding: 40px; border: 1px solid var(--gov-border, #e5ded1); border-radius: 20px; background: white; box-shadow: var(--gov-shadow-md, 0 12px 32px #17354f1f); }
+    .card::before { position: absolute; inset: 0 0 auto; height: 4px; content: ""; background: linear-gradient(90deg, var(--gov-maroon, #681042) 0 60%, var(--gov-gold, #d4a72c) 60% 100%); }
+    .icon { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border: 1px solid #ecd58a; border-radius: 16px; background: var(--gov-gold-soft, #fff7dd); color: var(--gov-gold-dark, #8a6510); }
+    h1 { margin: 24px 0 14px; color: var(--gov-navy-dark, #10283d); font-size: 32px; line-height: 1.2; letter-spacing: -0.6px; }
+    p { margin: 0; color: var(--gov-muted, #65717e); font-size: 16px; line-height: 1.7; }
+    .contact { margin-top: 28px; padding: 22px; border: 1px solid #ecd58a; border-radius: 12px; background: var(--gov-gold-soft, #fff7dd); }
+    .contact h2 { margin: 0 0 6px; color: var(--gov-navy, #17354f); font-size: 16px; }
+    .helpline-number { display: inline-block; margin-top: 10px; color: var(--gov-maroon, #681042); font-size: 30px; font-weight: 800; text-decoration: none; }
+    .helpline-number:hover { text-decoration: underline; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 13px 20px; border: 1px solid #b9c4cc; border-radius: 0.65rem; font-size: 14px; font-weight: 700; text-decoration: none; color: var(--gov-navy, #17354f); }
+    .actions .primary { color: white; border-color: var(--gov-maroon, #681042); background: var(--gov-maroon, #681042); }
+    a:focus-visible { outline: 3px solid var(--gov-gold, #d4a72c); outline-offset: 4px; }
+    footer { padding: 0 20px 28px; text-align: center; color: var(--gov-muted, #65717e); font-size: 12px; }
+    @media (max-width: 480px) { header { padding: 18px 16px; } body > main { margin: 30px auto; } .card { padding: 26px; } h1 { font-size: 27px; } .actions a { flex: 1; text-align: center; } }
+  </style>
+</head>
+<body>
+  <header class="gov-site-header gov-official-strip"><div class="brand"><img class="gov-emblem" src="/images/sri-lanka-government-emblem.png" th:src="@{/images/sri-lanka-government-emblem.png}" alt="Government of Sri Lanka emblem" width="44" height="48"/><div>Lanka<span>ID</span><small>Government of Sri Lanka · Identity services portal</small></div></div></header>
+  <main>
+    <section class="card" aria-labelledby="error-title">
+      <div class="icon" aria-hidden="true">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 2.1 18a2 2 0 0 0 1.7 3h16.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg>
+      </div>
+      <h1 id="error-title">Something went wrong</h1>
+      <p>We couldn't complete your request. Please try again later.</p>
+      <div class="contact">
+        <h2>Need urgent assistance?</h2>
+        <p>Contact the public helpline for assistance.</p>
+        <a class="helpline-number" href="tel:1919" aria-label="Call the public helpline on 1919">1919</a>
+      </div>
+      <nav class="actions" aria-label="Return to the portal">
+        <a class="primary gov-button-primary" href="/login" th:href="@{/login}">Go to sign in</a>
+        <a class="gov-button-secondary" href="/" th:href="@{/}">Go to home</a>
+      </nav>
+    </section>
+  </main>
+  <footer>LankaID · Government of Sri Lanka</footer>
+</body>
+</html>

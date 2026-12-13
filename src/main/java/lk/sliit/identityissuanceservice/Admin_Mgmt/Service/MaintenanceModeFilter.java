@@ -5,6 +5,10 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Component;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataAccessException;
+import org.springframework.transaction.TransactionException;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
@@ -12,6 +16,7 @@ import java.io.IOException;
 @Component
 public class MaintenanceModeFilter extends OncePerRequestFilter {
 
+    private static final Logger log = LoggerFactory.getLogger(MaintenanceModeFilter.class);
     private final SystemMaintenanceService maintenanceService;
 
     public MaintenanceModeFilter(SystemMaintenanceService maintenanceService) {
@@ -26,7 +31,21 @@ public class MaintenanceModeFilter extends OncePerRequestFilter {
     ) throws ServletException, IOException {
         String path = request.getRequestURI();
 
-        if (isAllowedDuringMaintenance(path) || !maintenanceService.isMaintenanceActive()) {
+        if (isAllowedDuringMaintenance(path)) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        boolean maintenanceActive;
+        try {
+            maintenanceActive = maintenanceService.isMaintenanceActive();
+        } catch (DataAccessException | TransactionException exception) {
+            // Filter failures occur before controller advice. Use the servlet error dispatch instead.
+            log.error("Maintenance availability check failed for {}", path, exception);
+            response.sendError(HttpServletResponse.SC_SERVICE_UNAVAILABLE);
+            return;
+        }
+        if (!maintenanceActive) {
             filterChain.doFilter(request, response);
             return;
         }

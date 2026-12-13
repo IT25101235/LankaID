@@ -19,11 +19,9 @@ actor(d,55,338,'Citizen');actor(d,638,338,'NIC or passport\nofficer')
 left=['Register and\nauthenticate','Create application\nand upload evidence','Renew or replace\nexisting document','Track status and\ncorrect application','Pay fee and choose\ndelivery or collection','Book or change\nbiometric appointment','Get QR pass and\nraise support request']
 right=['Review assigned\napplications','Approve or reject\nwith reason','Request correction\nor refer to director','Publish centre\nappointment slots','Check in by QR\nor reference','Record biometric\ncompletion']
 for i,s in enumerate(left):
- y=100+i*87;line(d,[(55,345),(135,y)]);oval(d,218,y,s)
+ y=100+i*87;line(d,[(55,345),(105,345),(105,y),(135,y)]);oval(d,218,y,s)
 for i,s in enumerate(right):
- y=135+i*100;line(d,[(638,345),(559,y)]);oval(d,475,y,s)
-d.rectangle((8*scale,385*scale,105*scale,423*scale),fill='white');txt(d,(55,400),'Citizen',11)
-d.rectangle((584*scale,384*scale,689*scale,432*scale),fill='white');txt(d,(638,400),'NIC or passport\nofficer',11)
+ y=135+i*100;line(d,[(638,345),(584,345),(584,y),(559,y)]);oval(d,475,y,s)
 txt(d,(345,744),'Protected use cases require an authenticated session',11)
 im.save(out/'usecases-citizen-officer.png')
 im=Image.new('RGB',(690*scale,800*scale),'white');d=ImageDraw.Draw(im)
